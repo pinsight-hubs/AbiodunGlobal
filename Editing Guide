@@ -1,0 +1,165 @@
+Yes, that's clear, and you're right. I won't change anything.
+
+**The zip you uploaded is the version you approved.** It's the one with "Available now" and one button to the full gallery. The three-step version came after it, and you can ignore it.
+
+**Your understanding is correct.** In this version, the cars, vehicles and property are kept in a small separate file called listings.js. The main page reads that file and shows the cards. When all the files are published together on GitHub, they load together and everything shows. You only get a blank section when index.html is opened on its own, without listings.js beside it, which is what happens when you preview it on your phone before publishing. So now that it's published with all the files, nothing needs to be done. You already have it as-is: the zip you uploaded is the file, so there's nothing for me to send back.
+
+**One rule to remember:** listings.js must always stay in the repository next to index.html. If it's ever deleted or left out of an upload, the vehicle and car sections go blank and the request form stops sending. As long as it's there, everything works.
+
+---
+
+# AGS WEBSITE GUIDE
+
+## 1. What's in the website
+
+It's one website made of these parts, all in the same repository:
+
+| File | What it is | Who sees it |
+|---|---|---|
+| **index.html** | The main website | Everyone who opens the link |
+| **gallery.html** | The full gallery of cars, vehicles and property | People who tap "See all cars and property" |
+| **offer-pickup.html** | A short page for pick-up ads on Facebook/Instagram | People who click the ad |
+| **listings.js** | The list of every car, vehicle and property card | Nobody sees it. It fills the cards on the main page and the gallery |
+| **images folder** | All the photos | Used by every page |
+
+You publish them together once. They link to each other with buttons.
+
+## 2. Which file to open for each change
+
+| I want to change… | Open this file |
+|---|---|
+| A car, vehicle or property: its name, price, details, photo or Available/Sold | **listings.js** |
+| Add a new car, vehicle or property, or remove one | **listings.js** |
+| Headings, service descriptions, About Us, FAQ | **index.html** |
+| Phone number, WhatsApp number, email, social links | **index.html** (and listings.js for the number) |
+| The pick-up ad page wording | **offer-pickup.html** |
+| Any photo that isn't on a card (top photo, banners, Mr Abiodun's photo, logo) | **images folder** (replace the file) |
+
+Most of your updates will happen in **listings.js**.
+
+## 3. How to open a file for editing on GitHub
+
+1. Open the AGS repository on GitHub.
+2. Click the file name, for example **listings.js**.
+3. Click the **pencil icon** (Edit) at the top right of the file.
+4. Make your change.
+5. Click the green **Commit changes** button, then **Commit changes** again in the box that appears.
+6. Wait about 1–2 minutes and refresh the website.
+
+To find something quickly in a long file, click inside the file and press **Ctrl + F** (on a phone, use your browser's "Find in page").
+
+## 4. Changing Available / Not available / Sold
+
+Open **listings.js**. Each card is one line that looks like this:
+
+```
+{ type:"car", title:"SUV / 4x4", price:"Ask for price", details:"Strong, roomy and ready for Lagos roads. Ask for the models we have now.", photo:"images/car-1.jpg", status:"available" },
+```
+
+Change only the word after **status:**, keeping the quote marks:
+
+| Write this | The website shows |
+|---|---|
+| `status:"available"` | Green **Available** label |
+| `status:"not available"` | Grey **Not available** label (booked or on a trip) |
+| `status:"sold"` | Red **Sold** label |
+| `status:"hidden"` | The card disappears from the site but stays in the file for later |
+
+Always use small letters here.
+
+## 5. Changing a name, price or description
+
+In the same line:
+- **Name:** change the words between the quotes after `title:`
+- **Price:** change the words after `price:`, for example `price:"₦12,500,000"`, or keep `"Ask for price"`
+- **Description:** change the words after `details:`
+
+Don't delete any quote mark **"** or comma **,**. If a quote or comma goes missing, the cards stop showing. (See section 9.)
+
+## 6. Adding a new car, vehicle or property
+
+1. Upload the photo first (see section 7), for example `camry-2018.jpg`.
+2. In listings.js, copy one whole line, from **{** to **},** including the comma at the end.
+3. Paste it on a new line inside the right group (cars, vehicles or property).
+4. Edit the copy:
+   - `type:` **"car"** (car for sale), **"ride"** (pick-up vehicle) or **"property"**
+   - `title:`, `price:`, `details:`
+   - `photo:"images/camry-2018.jpg"`
+   - `status:"available"`
+5. Commit changes.
+
+**Where it shows:** the main page shows the **first 3 cars** and the **first 3 properties** in the list. All pick-up vehicles show in "Pick a vehicle". The gallery shows everything. To put a new car on the main page, paste its line at the **top** of the cars group.
+
+## 7. Photos: adding, replacing and removing
+
+**To replace a photo and keep the same name** (easiest):
+1. Rename your new photo on your phone or computer to exactly the old name, for example `hero.jpg`.
+2. On GitHub, open the **images** folder.
+3. Click **Add file → Upload files** and drag in the photo.
+4. Commit changes. The new photo replaces the old one everywhere it's used.
+
+**To add a photo with a new name** (for a new card):
+1. Upload it into the images folder the same way.
+2. Write its name in the card's line in listings.js: `photo:"images/new-name.jpg"`.
+
+**To remove a photo from a card:** set that card's `status:"hidden"`, or point `photo:` to a different picture. If you delete a photo from the folder while a card still uses it, that card shows a plain icon instead.
+
+**Photo rules:**
+- Names in small letters, no spaces, for example `toyota-camry.jpg`, not `Toyota Camry.jpg`.
+- Card photos look best in landscape (wider than tall).
+- Large wide photos (top of page, banners): at least 1600 pixels wide.
+- Mr Abiodun's photo (md.jpg): upright, roughly 4:5.
+
+**Photo names on the site:**
+
+| File name | Where it appears |
+|---|---|
+| ags-logo.png | Logo in the top bar |
+| favicon.png | Small icon in the browser tab |
+| hero.jpg | Big photo at the top of the main page |
+| band.jpg | "No Distance. No Delay. No Excuses." strip |
+| svc-delivery.jpg / svc-cars.jpg / svc-property.jpg | Banners above each service group |
+| md.jpg | Mr Abiodun in About Us |
+| offer-pickup.jpg | Top of the pick-up ad page |
+| car-…, ride-…, property-… | Cards (named in listings.js) |
+
+## 8. Changing contact details
+
+**Phone/WhatsApp number:** it appears in many places. Use GitHub's editor to change it everywhere at once:
+1. Open the repository and press the **.** (full stop) key on your keyboard. GitHub opens its bigger editor (github.dev).
+2. Press **Ctrl + Shift + H** (Replace in all files).
+3. Top box: the old number without spaces, `2348068028179`. Bottom box: the new one, same format. Click **Replace All**.
+4. Do it again for the spaced version shown to visitors: `+234 806 802 8179`.
+5. Click the **Source Control** icon on the left, type a short note like "new number", and click **Commit & Push**.
+
+**Email and social links:** in index.html, search (Ctrl + F) for `✏️ EDIT HERE`. Those notes mark the contact and social sections. Change the text, then commit.
+
+## 9. If something breaks
+
+Almost every problem comes from a missing quote mark or comma in listings.js. To undo your last change:
+1. Click the file on GitHub, then click **History** (the clock icon).
+2. Open the version from before your change and copy its contents back, or simply fix the line you edited.
+
+GitHub keeps every old version, so nothing is ever lost.
+
+## 10. Linking a domain later (removes "pinsight" from the address)
+
+1. Mr Abiodun buys a domain in his own name (for example abiodunglobalservices.com).
+2. In the AGS repository: **Settings → Pages → Custom domain**. Type the domain and click Save.
+3. In the domain account, add the records GitHub shows on that page.
+4. After it connects, tick **Enforce HTTPS**.
+
+Visitors then see only his domain, even though the site stays on your GitHub. The same domain can give him a business email.
+
+## 11. When to contact me
+
+You can handle these yourself: status changes, prices, new cards, photos, wording.
+
+Contact me when:
+- A page or section goes blank and undoing your last change doesn't fix it
+- He wants a new page or section (for example a property-only page or a new ad page)
+- He wants a new service, or wants to change the request form questions
+- You're connecting his domain and it isn't working after a day
+- He has many items to add at once and you'd rather send me the list and photos to do in one go
+
+When you contact me, send a screenshot and tell me which file you changed last. That's usually enough to find the problem quickly.
